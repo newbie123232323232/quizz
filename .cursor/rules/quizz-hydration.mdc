@@ -1,0 +1,28 @@
+---
+description: Tránh lỗi hydration và lặp lại issues UI đã biết trong project quizz
+globs: src/**/*
+alwaysApply: true
+---
+
+# Quizz — hydration & UI
+
+## Hydration mismatch (`bis_skin_checked`, `bis_register`)
+
+- **Nguyên nhân:** extension trình duyệt (Bitdefender, Grammarly, …) chèn attribute vào DOM — **không phải bug Supabase/API**.
+- **Không** coi overlay đỏ dev là lỗi app nếu tạo phòng / quiz vẫn chạy.
+
+### Bắt buộc khi thêm trang client-heavy
+
+1. Logic UI đặt trong `*-client.tsx` với `"use client"`.
+2. `page.tsx` chỉ import qua `loadClientPage(() => import("./…-client"))` từ `@/lib/load-client-page` — **`ssr: false`**.
+3. `layout.tsx` giữ `suppressHydrationWarning` trên `<html>` và `<body>`.
+
+### Không làm
+
+- Không dùng `motion.div` / framer-motion (không có trong project).
+- Không SSR `Date.now()`, `Math.random()`, `window` trong render ban đầu.
+- Không bỏ `MountedOnly` trong layout mà không có lý do.
+
+### Test dev
+
+- Nghi ngờ hydration → **cửa sổ ẩn danh** hoặc `npm run build && npm run start` (không có overlay dev).
