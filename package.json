@@ -3,12 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3000",
+    "dev:3001": "next dev --port 3001",
+    "dev:prod": "npm run build && npm run start",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --port 3000",
+    "start:3001": "next start --port 3001",
     "lint": "eslint"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.105.4",
+    "nanoid": "^5.1.11",
     "next": "16.2.6",
     "react": "19.2.4",
     "react-dom": "19.2.4"
